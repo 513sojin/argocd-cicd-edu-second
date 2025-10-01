@@ -23,7 +23,7 @@ jenkins:
       maxUnavailable: 1
     release: 1
     runAsUser: 0
-    jenkinsUrl: https://nlee.kalccoe.com/jenkins
+    jenkinsUrl: https://sjl.kalccoe.com/jenkins
     jenkinsUriPrefix: "/jenkins"
     jenkinsOpts: "--requestHeaderSize=258140"
     javaOpts: >
@@ -110,7 +110,7 @@ jenkins:
                 - key: "ARGO_GIT_URL"
                   value: "https://itro.koreanair.com/git/scm/awsbdpcicd/argo-template.git"
                 - key: "ARGO_URL"
-                  value: "nlee.kalccoe.com/argocd"
+                  value: "sjl.kalccoe.com/argocd"
                 - key: "ARGO_WORKSPACE"
                   value: "/data/jenkins_worker/workspace/CONFIG/ARGO-TEMPLATE"
                 - key: "ACCOUNT_COMWingDEV"
@@ -268,7 +268,7 @@ jenkins:
     ingress:
       enabled: true
       ingressClassName: nginx
-      hostName: nlee.kalccoe.com
+      hostName: sjl.kalccoe.com
       paths:
         - path: /jenkins
           pathType: Prefix
@@ -286,13 +286,13 @@ jenkins:
     create: true
   serviceAccount:
     annotations:
-      eks.amazonaws.com/role-arn: arn:aws:iam::971422699372:role/com-all-role-eks-nlee-jenkins-main
+      eks.amazonaws.com/role-arn: arn:aws:iam::971422699372:role/com-all-role-eks-sjl-jenkins-main
  
   serviceAccountAgent:
     create: true
     name: jenkins-worker
     annotations:
-      eks.amazonaws.com/role-arn: arn:aws:iam::971422699372:role/com-all-role-eks-nlee-jenkins-worker
+      eks.amazonaws.com/role-arn: arn:aws:iam::971422699372:role/com-all-role-eks-sjl-jenkins-worker
       
   # awsSecurityGroupPolicies:
   #   enabled: true
@@ -320,7 +320,7 @@ jenkins:
     kubernetesReadTimeout: 30
     containerCap: ""
     connectTimeout: 300
-    jenkinsUrl: https://nlee.kalccoe.com/jenkins
+    jenkinsUrl: https://sjl.kalccoe.com/jenkins
     command:
     resources:
       requests:
@@ -363,7 +363,7 @@ jenkins:
             - envVars:
               - envVar:
                   key: "JENKINS_URL"
-                  value: "https://nlee.kalccoe.com/jenkins"
+                  value: "https://sjl.kalccoe.com/jenkins"
               name: jnlp
               image: 971422699372.dkr.ecr.ap-northeast-2.amazonaws.com/jenkins/com-all-ecr-jenkins-worker:latest
               resourceRequestCpu: "2"
