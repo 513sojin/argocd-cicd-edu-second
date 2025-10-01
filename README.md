@@ -5,7 +5,6 @@
 ## TODO
 ```
 # ECR image설정 (line: 12,287,310)
-# crowd password (line: 47)
 # Global Env 설정 (line 50)
 # Credential 설정 (line: 114)
 # Ingress hostName 설정 (line: 235)
